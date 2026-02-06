@@ -1,11 +1,297 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=, initial-scale=1.0">
-    <title>Document</title>
+    <link rel="shortcut icon" href="lal.jpg" type="image/x-icon">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Yadhunandh | ML & AI | BCA Graduate</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet" />
+
+    <style>
+        /* ===== Reset ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
+
+        video {
+            position: fixed;        /* stays in background while scrolling */
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;      /* fills screen without distortion */
+            z-index: -1;            /* sends video behind content */
+        }
+
+        body {
+            color: #fafafa;
+            /* background-image: url(pexels-negativespace-92905.jpg); */
+            background-repeat: no-repeat;
+            width: 100%;
+            height: fit-content;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        section {
+            padding: 80px 50px;
+            scroll-margin-top: 100px;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 700;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+        }
+
+        nav ul li a:hover {
+            color: #fdfbfb;
+            font-weight: 600;
+        }
+
+        /* ===== Header ===== */
+        .header {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+
+            padding-top: 80px;
+        }
+
+        .header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+        }
+
+        .header h1 span {
+            color: darkorange;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            color: #dddada;
+            margin-bottom: 20px;
+        }
+
+
+        .btn {
+            padding: 10px 30px;
+            background: #0073e6;
+            color: #fff;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #fbfbfc;
+        }
+
+        /* ===== Blended Image ===== */
+        .image-wrapper {
+            width: 170px;
+            height: 170px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin: 0 auto 25px;
+            background: linear-gradient(135deg, #ffffff, #e8f4ff);
+            box-shadow: 0 0 40px rgba(96, 228, 233, 0.6);
+        }
+
+        .image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            mask-image: radial-gradient(circle, black 60%, transparent 100%);
+            -webkit-mask-image: radial-gradient(circle, black 60%, transparent 100%);
+        }
+
+        /* ===== Section Titles ===== */
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+
+        .section-title::after {
+            content: "";
+            width: 60px;
+            height: 4px;
+            background: #0073e6;
+            display: block;
+            margin: 8px auto 0;
+        }
+
+        /* ===== About ===== */
+        .about-content {
+            max-width: 900px;
+            margin: auto;
+            font-size: 1.1rem;
+            line-height: 1.7;
+            text-align: center;
+        }
+
+        /* ===== Skills ===== */
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .skills-list span {
+            background: #0073e6;
+            color: #fff;
+            padding: 10px 16px;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+
+        /* ===== Projects ===== */
+        .projects-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .project-card {
+            background: #0073e6;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            transition: 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 0 20px rgba(0,115,230,0.3);
+        }
+
+        .project-card h3 {
+            color: #f8f8f8;
+            margin-bottom: 10px;
+        }
+
+        /* ===== Contact ===== */
+        .contact-links {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .contact-links a {
+            font-size: 1.2rem;
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        /* ===== Footer ===== */
+        footer {
+            background: #0073e6;
+            text-align: center;
+            padding: 18px;
+            font-size: 0.9rem;
+        }
+    </style>
 </head>
 <body>
-    <h1>Welcome to my site</h1>
+    <video autoplay muted loop playsinline>
+        <source src="https://www.pexels.com/download/video/33193839/" type="video/mp4">
+    </video>
+
+
+<!-- Header -->
+<section class="header">
+    <div>
+        <div class="image-wrapper">
+           <img src="https://pbs.twimg.com/profile_images/1960941558020366337/5YcB4oe5_400x400.jpg" alt="Portrait of Yadhunandh">
+        </div>
+        <h1>Hello, I'm <span><marquee behavior="" direction="">Yadhunandh</marquee></span></h1>
+        <p>BCA Graduate | ML & AI Enthusiast | Google Cloud Practitioner</p>
+        <a href="#projects" class="btn">View My Work</a>
+    </div>
+</section>
+
+<!-- About -->
+<section id="about">
+    <h2 class="section-title">About Me</h2>
+    <p class="about-content">
+        I'm a passionate BCA graduate specializing in Machine Learning and Artificial Intelligence.
+        I enjoy solving real-world problems using data, building intelligent models,
+        and deploying solutions on Google Cloud Platform.
+    </p>
+</section>
+
+<!-- Skills -->
+<section id="skills">
+    <h2 class="section-title">Skills & Technologies</h2>
+    <div class="skills-list">
+        <span>Python</span>
+        <span>Machine Learning</span>
+        <span>Deep Learning</span>
+        <span>TensorFlow</span>
+        <span>Scikit-Learn</span>
+        <span>Google Cloud</span>
+        <span>SQL</span>
+        <span>Data Preprocessing</span>
+    </div>
+</section>
+
+<!-- Projects -->
+<section id="projects">
+    <h2 class="section-title">Projects</h2>
+    <div class="projects-container">
+        <div class="project-card">
+            <h3>ML Classification with GCP</h3>
+            <p>Built and deployed a classification model using Vertex AI with preprocessing and API integration.</p>
+        </div>
+
+        <div class="project-card">
+            <h3>AI Chatbot</h3>
+            <p>NLP-based chatbot that responds intelligently and improves using interaction data.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+    <h2 class="section-title">Contact Me</h2>
+    <div class="contact-links">
+        <a href="mailto:yadhunandh8848@gmail.com">📧 yadhunandh8848@gmail.com</a>
+        <a href="https://www.linkedin.com/in/yadhunandh-p-k-ba052b33a/" target="_blank">🔗 LinkedIn</a>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    &copy; 2026 Yadhunandh — Crafted with ❤️
+</footer>
+
 </body>
 </html>
